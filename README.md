@@ -1,6 +1,10 @@
 ﻿# Pages
 A dedicated GitHub public pages repository to host my projects
 
+```powershell
+node tools/protect.mjs
+```
+
 ## Password protection
 
 Everything under `docs/` is public, so each project page is stored **encrypted** (AES-256-GCM, key derived with PBKDF2-SHA256, 600k iterations). The password is never stored in the repo; `docs/auth/config.js` only holds the salt and a hash used to verify the derived key.
@@ -19,14 +23,22 @@ Plaintext sources live in `private/` (git-ignored):
 | AI Architecture | `private/ai-architecture/` | `docs/ai-architecture/` |
 | HR Policy Assistant | `private/hr-policy/` (copy of `hr-prototype/dist`) | `docs/hr-policy/` |
 | Securitization | `private/securitization/` (copy of the `securitisation-ingestion-system` standalone build, login disabled) | `docs/securitization/` |
+| Funds Finance App | `private/funds-finance/` (standalone build) | `docs/funds-finance/` |
 
 Then run (prompts for the password, or reads `PORTFOLIO_PASSWORD`):
 
 ```powershell
+cd C:\dev\pages
 node tools/protect.mjs
 ```
 
-App scripts (`libs/assets/*-modules.json.*.js` for HR, `js/*.js` for securitization) are inlined into the encrypted `index.html` and left as empty stubs in `docs/`; only public vendor libraries stay readable.
+Non-interactive (password from environment variable):
+
+```powershell
+$env:PORTFOLIO_PASSWORD = "<password>"; node tools/protect.mjs; Remove-Item Env:PORTFOLIO_PASSWORD
+```
+
+App scripts (`libs/assets/*-modules.json.*.js` for HR, `js/*.js` for securitization and funds-finance) are inlined into the encrypted `index.html` and left as empty stubs in `docs/`; only public vendor libraries stay readable.
 
 ## Changing the password
 

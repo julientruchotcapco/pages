@@ -36,6 +36,12 @@ const projects = [
     source: "private/securitization",
     output: "docs/securitization",
     embed: { pattern: /^js\/[\w-]+\.js$/, after: '<link rel="stylesheet" href="css/styles.css">', manifest: true }
+  },
+  {
+    // Standalone build of the Funds Finance App: same loader and manifest layout as securitization.
+    source: "private/funds-finance",
+    output: "docs/funds-finance",
+    embed: { pattern: /^js\/[\w-]+\.js$/, after: '<link rel="stylesheet" href="css/styles.css">', manifest: true }
   }
 ];
 
@@ -117,15 +123,15 @@ async function embedScripts(html, sourceDir, embed, embedded) {
   if (!html.includes(embed.after)) throw new Error(`${toPosix(path.relative(repoRoot, sourceDir))}/index.html has no ${embed.after}`);
   let names = embedded;
   if (embed.manifest) {
-    const marker = '{"scripts":[';
+    const marker = '"scripts":[';
     const start = html.indexOf(marker);
     if (start < 0) throw new Error("No script manifest found in index.html.");
     const end = html.indexOf("]", start) + 1;
-    const scripts = JSON.parse(html.slice(start + 1, end).replace(/^"scripts":/, ""));
+    const scripts = JSON.parse(html.slice(start + marker.length - 1, end));
     names = scripts.map((script) => script.src).filter((src) => embedded.includes(src));
     if (names.length !== embedded.length) throw new Error("Some embedded scripts are missing from the manifest.");
     const kept = scripts.filter((script) => !embedded.includes(script.src));
-    html = html.slice(0, start) + `{"scripts":${JSON.stringify(kept)}` + html.slice(end);
+    html = html.slice(0, start) + `"scripts":${JSON.stringify(kept)}` + html.slice(end);
   }
   const scripts = await Promise.all(
     names.map(async (name) => {
