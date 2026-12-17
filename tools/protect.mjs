@@ -42,6 +42,12 @@ const projects = [
     source: "private/funds-finance",
     output: "docs/funds-finance",
     embed: { pattern: /^js\/[\w-]+\.js$/, after: '<link rel="stylesheet" href="css/styles.css">', manifest: true }
+  },
+  {
+    // Standalone build of bench-manager (npm run publish-dist there): same loader layout as hr-policy.
+    source: "private/bench-manager",
+    output: "docs/bench-manager",
+    embed: { pattern: /^libs\/assets\/\d+-modules\.json\.\d+\.js$/, after: '<script src="./libs/assets/index.js"></script>' }
   }
 ];
 

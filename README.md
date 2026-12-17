@@ -24,6 +24,7 @@ Plaintext sources live in `private/` (git-ignored):
 | HR Policy Assistant | `private/hr-policy/` (copy of `hr-prototype/dist`) | `docs/hr-policy/` |
 | Securitization | `private/securitization/` (copy of the `securitisation-ingestion-system` standalone build, login disabled) | `docs/securitization/` |
 | Funds Finance App | `private/funds-finance/` (standalone build) | `docs/funds-finance/` |
+| Bench Manager | `private/bench-manager/` (`npm run build-standalone; npm run publish-dist` in `../bench-manager`) | `docs/bench-manager/` |
 
 Then run (prompts for the password, or reads `PORTFOLIO_PASSWORD`):
 
@@ -38,7 +39,7 @@ Non-interactive (password from environment variable):
 $env:PORTFOLIO_PASSWORD = "<password>"; node tools/protect.mjs; Remove-Item Env:PORTFOLIO_PASSWORD
 ```
 
-App scripts (`libs/assets/*-modules.json.*.js` for HR, `js/*.js` for securitization and funds-finance) are inlined into the encrypted `index.html` and left as empty stubs in `docs/`; only public vendor libraries stay readable.
+App scripts (`libs/assets/*-modules.json.*.js` for HR and Bench Manager, `js/*.js` for securitization and funds-finance) are inlined into the encrypted `index.html` and left as empty stubs in `docs/`; only public vendor libraries stay readable.
 
 ## Changing the password
 
